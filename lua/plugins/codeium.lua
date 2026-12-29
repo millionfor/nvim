@@ -7,16 +7,12 @@ function M.config()
       virtual_text = {
           enabled = true,
 
-          -- These are the defaults
-
-          -- Set to true if you never want completions to be shown automatically.
-          manual = false,
+          -- 仅通过插入模式下的 Ctrl-G a 请求 AI 补全。
+          manual = true,
           -- A mapping of filetype to true or false, to enable virtual text.
           filetypes = {},
           -- Whether to enable virtual text of not for filetypes not specifically listed above.
           default_filetype_enabled = true,
-          -- How long to wait (in ms) before requesting completions after typing stops.
-          idle_delay = 75,
           -- Priority of the virtual text. This usually ensures that the completions appear on top of
           -- other plugins that also add virtual text, such as LSP inlay hints, but can be modified if
           -- desired.
@@ -40,6 +36,11 @@ function M.config()
               prev = "<C-Right>",    -- Control + Command + 下箭头
           }
       }
+    })
+
+    vim.keymap.set("i", "<C-g>a", require("codeium.virtual_text").complete, {
+        silent = true,
+        desc = "Codeium: 手动触发 AI 补全",
     })
 end
 
