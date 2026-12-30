@@ -104,7 +104,8 @@ M.blink_opts = {
             },
         }
     },
-    fuzzy = { implementation = "prefer_rust_with_warning" },
+    -- Linux 上直接使用 Lua，避免浅克隆缺少 Git 标签时无法定位 Rust 预编译库。
+    fuzzy = { implementation = require("platform").is_linux and "lua" or "prefer_rust_with_warning" },
 }
 
 function M.saga_config()
